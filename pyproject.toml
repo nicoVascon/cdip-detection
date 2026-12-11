@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cdip-detection"
+version = "0.3.3"
+description = "Object detection on learned-codec latent representations (Compressed-Domain Image Processing)"
+readme = "README.md"
+requires-python = ">=3.8"
+authors = [{ name = "Nicolas Vasconcellos" }]
+license = { text = "Apache-2.0" }
+dependencies = [
+    "cdip-core @ git+https://github.com/nicoVascon/cdip-core.git@v0.3.4",
+    "numpy",
+    "torch",
+    "torchvision",
+    "opencv-python",
+    "matplotlib",
+    "pandas",
+    "scipy",
+    "plotly",
+    "pyyaml",
+    "yaml-config-override",
+    "optuna",
+    "tqdm",
+    "ptflops",
+    "tensorflow",
+    "tensorboard",
+]
+
+[project.optional-dependencies]
+# Detectron2/ (Faster R-CNN with the Latent Representation Bridge)
+detectron2 = [
+    "detectron2 @ git+https://github.com/nicoVascon/cdip-detectron2.git@v0.1.6",  # cdip-detectron2 (package name: detectron2)
+    "pycocotools",
+    "tikzplotly==0.2.0",  # Utils/plot_resuls.py; later versions need Python >= 3.10 or plotly >= 5.11
+]
+# YOLO/ (YOLO with the Domain Translator): the CDIP ultralytics fork, cdip-yolo (Python package `ultralytics`)
+yolo = [
+    "ultralytics @ git+https://github.com/nicoVascon/cdip-yolo.git@v0.1.3",
+    "pillow",
+    "scikit-learn",
+]
+
+# The repository root is the `cdip_detection` package: Detectron2/Models/LatentRepBridge.py is imported as
+# cdip_detection.Detectron2.Models.LatentRepBridge. Scripts are still run directly (python Detectron2/Training/...).
+[tool.setuptools]
+package-dir = { "cdip_detection" = "." }
+packages = [
+    "cdip_detection",
+    "cdip_detection.Detectron2",
+    "cdip_detection.Detectron2.Models",
+    "cdip_detection.Detectron2.Training",
+    "cdip_detection.Detectron2.Utils",
+    "cdip_detection.YOLO",
+    "cdip_detection.YOLO.Models",
+    "cdip_detection.YOLO.Training",
+    "cdip_detection.YOLO.Utils",
+]

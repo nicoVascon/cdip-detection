@@ -1,0 +1,145 @@
+{
+    "General": {
+        "Experiment_Name": "Kasthuri++_Dataset_Detectron2_LatRep_Training",
+        "Train": false,
+        "Plot Results": false,
+        "TensorBoard": true,
+        "Parallel_Computing": false
+    },
+    "Directories": {
+        "base_algorithm_dir": "${CDIP_RESULTS}/Detectron2/results/"        
+    },
+    "Fine_Tuning": {
+        "Fine_Tune": false,
+        "BACKBONE_Freeze_From": 3, 
+        "BACKBONE_Freeze_At": 5,
+        "RPN_Freeze_At": 0, 
+        "ROI_BOX_HEAD_Freeze_At": 0
+    },
+    "Dataset": {
+        "Dataset_Name": "Kasthuri++_Dataset_LatRep",
+        "Directory": {
+            "train": {
+                "orig_images_dir": "${CDIP_DATA}/Kasthuri++/For_JPEG_AI/train_Padding_1664x1536",
+                "images_dir": "${CDIP_JPEGAI_DATA}/results_Test_In_Kasthuri++/8bits_sRGB/JPEG-AI/high_op_tools_on_LatRep_train_Padding_1664x1536/lat_rep",
+                "json_file": "${CDIP_DATA}/Kasthuri++/For_JPEG_AI/train_Padding_1664x1536.json"
+            },
+            "val": {
+                "orig_images_dir": "${CDIP_DATA}/Kasthuri++/For_JPEG_AI/val_Padding_1664x1536",
+                "images_dir": "${CDIP_JPEGAI_DATA}/results_Test_In_Kasthuri++/8bits_sRGB/JPEG-AI/high_op_tools_on_LatRep_val_Padding_1664x1536/lat_rep",
+                "json_file": "${CDIP_DATA}/Kasthuri++/For_JPEG_AI/val_Padding_1664x1536.json"
+            },
+            "test": {
+                "orig_images_dir": "${CDIP_DATA}/Kasthuri++/For_JPEG_AI/test_Padding_1664x1536",
+                "images_dir": "${CDIP_JPEGAI_DATA}/results_Test_In_Kasthuri++/8bits_sRGB/JPEG-AI/high_op_tools_on_LatRep_test_Padding_1664x1536/lat_rep",
+                "json_file": "${CDIP_DATA}/Kasthuri++/For_JPEG_AI/test_Padding_1664x1536.json"
+            }
+        },
+        "Formatting": {
+            "Input_Prefix": "YHat_",
+            "Input_Suffix": "standard",
+            "Input_Format": "8bit_sRGB",
+            "Input_bpp": "100", 
+            "Input_Extension": "pt"
+        },
+        "Use_LatRep": true,
+        "Shuffle": true,
+        "Seed": 123,
+        "DL_Seed": 101
+    },
+    "plot_grads": {
+        "enabled": false,
+        "run_name": "Gradients",
+        "period": 100
+    },
+    "Hardware": {
+        "GPU": 0
+    },
+    "SOLVER": {
+        "BASE_LR": 0.0025,
+        "IMS_PER_BATCH": 2,
+        "MAX_ITER": 50000,
+        "STEPS": [5000, 14500, 18500],
+        "GAMMA": 0.5,
+        "MOMENTUM": 0.949,
+        "WEIGHT_DECAY": 0.0005,
+        "AMP": {
+            "ENABLED": true
+        },
+        "BEST_CHECKPOINTER": {
+            "ENABLED": true,
+            "METRIC": "Kasthuri++_Dataset_LatRep_val/bbox/AP50",
+            "MODE": "max"
+        },
+        "final_lr": 0.0001,
+        "initial_iter": 5000,
+        "num_steps": 0,
+        "iter_step": 1000,
+        "early_stopping": {
+            "enabled": true,
+            "patience": 10,
+            "verbose": true,
+            "delta": 0.001,
+            "path": "best_ckp.pt",
+            "save_best": false,
+            "metric": "validation_loss"
+        }
+    },
+    "INPUT": {
+        "CROP": {
+            "ENABLED": true,
+            "TYPE": "relative",
+            "SIZE": [0.5, 0.5]
+        },
+        "RANDOM_FLIP": "horizontal",
+        "MIN_SIZE_TRAIN": [1536],
+        "MIN_SIZE_TEST": null,
+        "MAX_SIZE_TRAIN": 999999,
+        "load_PD_data": {
+            "enabled": false,
+            "Formatting": {
+                "Input_Prefix": "VM_",
+                "Input_Suffix": "standard",
+                "Input_Format": "8bit_sRGB",
+                "Input_bpp": "100", 
+                "Input_Extension": "png"
+            }
+        }
+    },
+    "TEST": {
+        "AUG": {
+            "FLIP": false,
+            "MIN_SIZES": [1536]
+        },
+        "MAX_SIZE": 999999,
+        "EVAL_PERIOD": 100
+    },
+    "MODEL": {
+        "ANCHOR_GENERATOR": {
+            "SIZES": [[32, 64, 128, 256, 512]],
+            "ASPECT_RATIOS": [[0.5, 1.0, 2.0]]
+        },
+        "ROI_HEADS": {
+            "BATCH_SIZE_PER_IMAGE": 128,
+            "NUM_CLASSES": 1,
+            "SCORE_THRESH_TEST": 0.5,
+            "NMS_THRESH_TEST": 0.5
+        },
+        "RPN": {
+            "IN_FEATURES": ["p2", "p3", "p4", "p5", "p6"]
+        },
+        "Detectron2_config_file_path": "COCO-Detection/faster_rcnn_R_50_FPN_3x.yaml",
+        "Detectron2_checkpoint_url": "COCO-Detection/faster_rcnn_R_50_FPN_3x.yaml",
+        "LatentRepBridge": {
+            "GDTT": {
+                "arch_idx": 1,
+                "enabled": false
+            }
+        }
+    },
+    "DATALOADER": {
+        "NUM_WORKERS": 2
+    },
+    "inference_ckpt": "",
+    "eval_saved_predictions": false
+}

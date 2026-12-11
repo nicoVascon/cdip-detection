@@ -1,0 +1,102 @@
+{
+    "General": {
+        "Experiment_Name": "train_Lucchi++_Augmented",
+        "Train": true,
+        "Plot Results": false,
+        "TensorBoard": true,
+        "Parallel_Computing": false
+    },
+    "Directories": {
+        "base_algorithm_dir": "${CDIP_DATA}/Lucchi++/For_JPEG_AI/"        
+    },
+    "Dataset": {
+        "Dataset_Name": "Lucchi++_Dataset",
+        "Directory": {
+            "train": {
+                "images_dir": "${CDIP_DATA}/Lucchi++/For_JPEG_AI/train",
+                "json_file": "${CDIP_WORKSPACE}/Detectron2/train_detetron2_lucchi.json"
+            },
+            "val": {
+                "images_dir": "${CDIP_DATA}/Lucchi++/For_JPEG_AI/val",
+                "json_file": "${CDIP_WORKSPACE}/Detectron2/valid_detetron2_lucchi.json"
+            },
+            "test": {
+                "images_dir": "${CDIP_DATA}/Lucchi++/Lucchi++/Test_In",
+                "json_file": "${CDIP_WORKSPACE}/Detectron2/test_detetron2_lucchi.json"
+            }
+        },
+        "Shuffle": false,
+        "Seed": 123
+    },
+    "Hardware": {
+        "GPU": 0
+    },
+    "SOLVER": {
+        "BASE_LR": 0.0025,
+        "IMS_PER_BATCH": 1,
+        "MAX_ITER": 50000,
+        "STEPS": [5000, 14500, 18500],
+        "GAMMA": 0.5,
+        "MOMENTUM": 0.949,
+        "WEIGHT_DECAY": 0.0005,
+        "AMP": {
+            "ENABLED": true
+        },
+        "BEST_CHECKPOINTER": {
+            "ENABLED": true,
+            "METRIC": "validation_loss",
+            "MODE": "min"
+        }
+    },
+    "INPUT": {
+        "CROP": {
+            "ENABLED": true,
+            "TYPE": "relative",
+            "SIZE": [0.5, 0.5]
+        },
+        "RANDOM_FLIP": "horizontal",
+        "MIN_SIZE_TRAIN": [384, 768],
+        "MAX_SIZE_TRAIN": 999999,
+        "fixed_size_crop": {
+            "enabled": false,
+            "crop_size": [1664, 1536],
+            "pad": true,
+            "pad_value": 0,
+            "seg_pad_value": 255
+        },
+        "split": {
+            "enabled": false,
+            "num_splits_h": 2,
+            "num_splits_v": 2,
+            "split_idx": [0, 0]
+        }
+    },
+    "TEST": {
+        "AUG": {
+            "FLIP": true,
+            "MIN_SIZES": [416, 618, 768]
+        },
+        "MAX_SIZE": 999999,
+        "EVAL_PERIOD": 100
+    },
+    "MODEL": {
+        "ANCHOR_GENERATOR": {
+            "SIZES": [[32, 64, 128, 256, 512]],
+            "ASPECT_RATIOS": [[0.5, 1.0, 2.0]]
+        },
+        "ROI_HEADS": {
+            "BATCH_SIZE_PER_IMAGE": 128,
+            "NUM_CLASSES": 1,
+            "SCORE_THRESH_TEST": 0.5,
+            "NMS_THRESH_TEST": 0.5
+        },
+        "RPN": {
+            "IN_FEATURES": ["p2", "p3", "p4", "p5", "p6"]
+        },
+        "Detectron2_config_file_path": "COCO-Detection/faster_rcnn_R_50_FPN_3x.yaml",
+        "Detectron2_checkpoint_url": "COCO-Detection/faster_rcnn_R_50_FPN_3x.yaml"
+    },
+    "DATALOADER": {
+        "NUM_WORKERS": 2
+    }
+}

@@ -1,0 +1,50 @@
+{
+    "General": {
+        "Experiment_Name": "Train_YOLO_CVC-ClinicDB_ImgDom",
+        "Train": false,
+        "TensorBoard": true
+    },
+    "Directories": {
+        "base_algorithm_dir": "${CDIP_RESULTS}/Segmentation/YOLO/results/"
+    },
+    "Dataset": {
+        "Dataset_Name": "CVC-ClinicDB_Dataset_LatRep",
+        "yaml_file_path": "${CDIP_WORKSPACE}/Segmentation/datasets/cfgs/CVC-ClinicDB/CVC-ClinicDB_ImgDom.yaml",
+        "latRepCfg": {
+            "enable": false,
+            "load_PD_data": {
+                "enable": true,
+                "Formatting": {
+                    "Input_Prefix": "VM_",
+                    "Input_Suffix": "standard",
+                    "Input_Format": "8bit_sRGB",
+                    "Input_bpp": "100", 
+                    "Input_Extension": "png"
+                }
+            }
+        },
+        "image_size": [640, 480],
+        "Shuffle": false,
+        "Seed": 123
+    },
+    "Hardware": {
+        "GPU": 0
+    },
+    "SOLVER": {
+        "BASE_LR": 0.0025,
+        "IMS_PER_BATCH": 1,
+        "MOMENTUM": 0.949,
+        "BEST_CHECKPOINTER": {
+            "ENABLED": true,
+            "save_period": -1
+        },
+        "epochs": 10000,
+        "early_stopping": {
+            "patience": 100
+        }
+    },
+    "MODEL": {
+        "validate_on_base_model": false,
+        "weights": "${CDIP_YOLO_SAM2}/YOLO_Checkpoints/CVC_ClinicDB_yolov8m.pt"
+    }
+}
